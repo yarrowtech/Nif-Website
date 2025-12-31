@@ -71,6 +71,7 @@ export default function App() {
     <Route path="/designinstituteinKolkata" element={<Blog9 />} />
     <Route path="/fashiondesigners" element={<Blog10 />} />
     <Route path="/fashiondesigncourse" element={<Blog11 />} />
+    <Route path="/blog/11" element={<Blog11 />} />
     <Route path="/fashiondesignskills" element={<Blog12 />} />
     <Route path="/benefits-of-an-interior-design-course" element={<Blog13 />} />
     <Route
