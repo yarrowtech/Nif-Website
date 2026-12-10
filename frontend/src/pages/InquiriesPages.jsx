@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react";
 import InquiryTable from "../components/InquiryTable";
+import { getApiBaseUrl } from "../utils/apiBase";
 
 export default function InquiriesPage() {
   const [inquiries, setInquiries] = useState([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const API_BASE = getApiBaseUrl();
 
   const fetchInquiries = async () => {
     setLoading(true);
@@ -17,15 +20,12 @@ export default function InquiriesPage() {
         setLoading(false);
         return;
       }
-     const res = await fetch(
-        `${import.meta.env.VITE_BACKEND_URL}/api/admin/inquiries?search=${search}`,
-        {
+      const res = await fetch(`${API_BASE}/api/admin/inquiries?search=${search}`, {
           headers: {
             Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
           },
-        }
-      );
+        });
 
       const data = await res.json();
 

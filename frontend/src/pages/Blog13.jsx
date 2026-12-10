@@ -186,7 +186,7 @@ export default function Blog13() {
         <meta name="keywords" content="Benefits of an Interior Design Course" />
         <link
           rel="canonical"
-          href="https://nifglobalkolkatalindsay.com/benefits-of-an-interior-design-course/"
+          href="https://nifglobalkolkatalindsay.com/benefits-of-an-interior-design-course"
         />
         <script type="application/ld+json">
           {JSON.stringify(faqSchema)}

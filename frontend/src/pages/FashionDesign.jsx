@@ -86,8 +86,6 @@ const scrollToTop = () => {
 
   const faqSchema = createFaqSchema(faqs);
 
-  
-
   return (
    <>
   <Helmet>
@@ -127,7 +125,7 @@ const scrollToTop = () => {
   <div className="absolute inset-0 flex items-center px-6 md:px-20">
     <div className="flex flex-col items-start w-full max-w-2xl text-left">
       <h1 className="text-white text-3xl sm:text-4xl md:text-[40px] font-semibold mb-6">
-        Best Fashion Design Institute in Kolkata
+        Fashion Designing Course in Kolkata
       </h1>
 
       <ul className="text-white space-y-2 text-[16px] sm:text-[17px] md:text-[18px] mt-2 md:mt-4">

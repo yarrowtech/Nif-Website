@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import { Helmet } from "react-helmet-async";
 import JsonLd from "../components/JsonLd";
 import { createBreadcrumbSchema, localSeoSchema, SITE_URL } from "../utils/schema";
+import { getApiBaseUrl } from "../utils/apiBase";
 
 // If you intend to use the URL of that asset, use:
 // import brochure from "/Brochure/NIF-GLOBAL-lINDSAY-STREET.pdf?url";
@@ -20,16 +21,17 @@ export default function Contact() {
   // --- Form state (MUST match backend keys) ---
   const [formData, setFormData] = useState({
     name: "",
-    number: "",
+    whatsappNumber: "",
     email: "",
     course: "",
+    sourceForm: "enquiry",
     message: "",
+    consentGiven: false,
   });
   const [status, setStatus] = useState("");
 
   // optional: use env for API base
-  const API_BASE =
-    import.meta.env.VITE_BACKEND_URL || "https://nif-backend.onrender.com";
+  const API_BASE = getApiBaseUrl();
 
   if (typeof window !== 'undefined') {
     console.info('Contact page API_BASE =', API_BASE);
@@ -38,8 +40,11 @@ export default function Contact() {
   const [isSending, setIsSending] = useState(false);
 
   const handleInput = (e) => {
-    const { name, value } = e.target;
-    setFormData((p) => ({ ...p, [name]: value }));
+    const { name, value, type, checked } = e.target;
+    setFormData((p) => ({
+      ...p,
+      [name]: type === "checkbox" ? checked : value,
+    }));
   };
 
   const handleSubmit = async () => {
@@ -54,7 +59,10 @@ export default function Contact() {
       const res = await fetch(`${API_BASE}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData), // {name, number, email, course, message}
+        body: JSON.stringify({
+          ...formData,
+          consentTextVersion: "v1",
+        }),
         signal: controller.signal,
       });
       clearTimeout(timeout);
@@ -64,7 +72,15 @@ export default function Contact() {
 
       if (res.ok && payload?.success) {
         setStatus("✅ Enquiry sent successfully!");
-        setFormData({ name: "", number: "", email: "", course: "", message: "" });
+        setFormData({
+          name: "",
+          whatsappNumber: "",
+          email: "",
+          course: "",
+          sourceForm: "enquiry",
+          message: "",
+          consentGiven: false,
+        });
       } else {
         setStatus(`❌ ${payload?.message || `Server returned ${res.status}`}`);
         console.warn('Contact form failed:', res.status, payload);
@@ -230,17 +246,18 @@ export default function Contact() {
     <input
       type="text"
       name="name"
-      placeholder="Your Name"
+      placeholder="Full Name"
       value={formData.name}
       onChange={handleInput}
       className="w-full px-4 py-3 bg-white text-black text-[13px] outline-none"
       required
     />
     <input
-      type="text"
-      name="number"
-      placeholder="Phone Number"
-      value={formData.number}
+      type="tel"
+      name="whatsappNumber"
+      placeholder="WhatsApp Number (919876543210)"
+      inputMode="numeric"
+      value={formData.whatsappNumber}
       onChange={handleInput}
       className="w-full px-4 py-3 bg-white text-black text-[13px] outline-none"
       required
@@ -248,11 +265,10 @@ export default function Contact() {
     <input
       type="email"
       name="email"
-      placeholder="Your Email"
+      placeholder="Your Email Address"
       value={formData.email}
       onChange={handleInput}
       className="w-full px-4 py-3 bg-white text-black text-[13px] outline-none"
-      required
     />
 
     <select
@@ -262,12 +278,26 @@ export default function Contact() {
       className="w-full px-4 py-3 bg-white text-black text-[13px] outline-none"
       required
     >
-      <option value="" disabled>-- Select Course --</option>
+      <option value="" disabled>
+        -- Select Course --
+      </option>
       <option value="Fashion Design">Fashion Design</option>
       <option value="Interior Design">Interior Design</option>
       <option value="Design Management">Design Management</option>
       <option value="Retail Management">Retail Management</option>
       <option value="Beauty">Beauty</option>
+    </select>
+
+    <select
+      name="sourceForm"
+      value={formData.sourceForm}
+      onChange={handleInput}
+      className="w-full px-4 py-3 bg-white text-black text-[13px] outline-none"
+      required
+    >
+      <option value="enquiry">Admission enquiry</option>
+      <option value="brochure-request">Brochure request</option>
+      <option value="callback-request">Callback request</option>
     </select>
 
     <textarea
@@ -278,6 +308,20 @@ export default function Contact() {
       onChange={handleInput}
       className="w-full px-4 py-3 bg-white text-black text-[13px] outline-none"
     ></textarea>
+
+    <label className="flex items-start gap-3 bg-white text-black rounded px-4 py-3">
+      <input
+        type="checkbox"
+        name="consentGiven"
+        checked={formData.consentGiven}
+        onChange={handleInput}
+        className="mt-1 h-4 w-4"
+        required
+      />
+      <span className="text-[13px] leading-6">
+        I agree to receive WhatsApp messages from NIF Fashion for admission updates, reminders, support, and related communication.
+      </span>
+    </label>
 
     <button
       type="button"

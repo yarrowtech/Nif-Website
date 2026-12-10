@@ -1,3 +1,4 @@
+import { faqItems } from "../utils/answers";
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import JsonLd from "../components/JsonLd";
@@ -8,83 +9,7 @@ import {
   SITE_URL,
 } from "../utils/schema";
 
-const faqItems = [
-  {
-    q: "What is NIF Global Kolkata Lindsay Street?",
-    a: "NIF Global Kolkata Lindsay Street is a premier design institute offering professional courses in Fashion Design, Interior Design, and Retail Management with industry-focused training.",
-    group: "Institute",
-  },
-  {
-    q: "Where is the institute located?",
-    a: "The institute is located at Lindsay Street, New Market area in Kolkata, making it easily accessible from all parts of the city.",
-    group: "Institute",
-  },
-  {
-    q: "Why should I choose this institute?",
-    a: "We provide industry-oriented training, experienced faculty, practical exposure, and career guidance to help students succeed in the design industry.",
-    group: "Institute",
-  },
-  {
-    q: "What courses do you offer?",
-    a: "We offer courses in Fashion Design, Interior Design, and Retail Management.",
-    group: "Courses",
-  },
-  {
-    q: "What is the duration of the courses?",
-    a: "Course duration varies depending on the program, ranging from short-term certification courses to long-term diploma programs.",
-    group: "Courses",
-  },
-  {
-    q: "Do you offer beginner-friendly courses?",
-    a: "Yes, we offer courses suitable for beginners as well as advanced learners.",
-    group: "Courses",
-  },
-  {
-    q: "Do you provide placement assistance?",
-    a: "Yes, we offer placement support and career guidance to help students find opportunities in the design and retail industries.",
-    group: "Careers",
-  },
-  {
-    q: "What career opportunities are available after completing the course?",
-    a: "Students can pursue careers such as Fashion Designer, Interior Designer, Retail Manager, and Visual Merchandiser.",
-    group: "Careers",
-  },
-  {
-    q: "What is the admission process?",
-    a: "You can apply by filling out the enquiry form on the website or visiting the campus directly for guidance.",
-    group: "Admissions",
-  },
-  {
-    q: "What are the eligibility criteria?",
-    a: "Eligibility depends on the course, but most programs are open to students who have completed basic schooling.",
-    group: "Admissions",
-  },
-  {
-    q: "What is the fee structure?",
-    a: "The fee structure varies by course. Please contact the institute directly for detailed information.",
-    group: "Admissions",
-  },
-  {
-    q: "Do you provide practical training?",
-    a: "Yes, all courses include practical training, workshops, and real-world projects.",
-    group: "Training",
-  },
-  {
-    q: "Are there any events or fashion shows?",
-    a: "Yes, students get opportunities to participate in fashion shows, exhibitions, and industry events.",
-    group: "Training",
-  },
-  {
-    q: "How can I contact the institute?",
-    a: "You can contact us via phone, website enquiry form, or by visiting the campus.",
-    group: "Contact",
-  },
-  {
-    q: "Can I visit the campus before admission?",
-    a: "Yes, you are welcome to visit the campus and speak with our counselors before enrolling.",
-    group: "Contact",
-  },
-];
+
 
 export default function FAQ() {
   const breadcrumbSchema = createBreadcrumbSchema([
@@ -195,6 +120,7 @@ export default function FAQ() {
             {faqItems.map((item, index) => (
               <article
                 key={item.q}
+                id={`question-${index + 1}`}
                 className="rounded-2xl border border-gray-200 bg-white p-6 shadow-[0_10px_30px_rgba(0,0,0,0.04)]"
               >
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#e94e2b]">

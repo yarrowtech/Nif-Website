@@ -32,6 +32,7 @@ import {
   createFaqSchema,
   SITE_URL,
 } from "../utils/schema";
+import { getApiBaseUrl } from "../utils/apiBase";
 
 
 
@@ -202,16 +203,17 @@ const _handleEnquirySubmit = (e) => {
 };
   const [formData, setFormData] = useState({
     name: "",
-    number: "",
+    whatsappNumber: "",
     email: "",
     course: "",
+    sourceForm: "enquiry",
     message: "",
+    consentGiven: false,
   });
   const [status, setStatus] = useState("");
 
   // optional: use env for API base
-  const API_BASE =
-    import.meta.env.VITE_BACKEND_URL || "https://nif-backend.onrender.com";
+  const API_BASE = getApiBaseUrl();
 
   if (typeof window !== 'undefined') {
     console.info('RetailManagement API_BASE =', API_BASE);
@@ -220,8 +222,11 @@ const _handleEnquirySubmit = (e) => {
   const [isSending, setIsSending] = useState(false);
 
   const handleInput = (e) => {
-    const { name, value } = e.target;
-    setFormData((p) => ({ ...p, [name]: value }));
+    const { name, value, type, checked } = e.target;
+    setFormData((p) => ({
+      ...p,
+      [name]: type === "checkbox" ? checked : value,
+    }));
   };
 
   const handleSubmit = async () => {
@@ -236,7 +241,10 @@ const _handleEnquirySubmit = (e) => {
       const res = await fetch(`${API_BASE}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData), // {name, number, email, course, message}
+        body: JSON.stringify({
+          ...formData,
+          consentTextVersion: "v1",
+        }),
         signal: controller.signal,
       });
       clearTimeout(timeout);
@@ -246,7 +254,15 @@ const _handleEnquirySubmit = (e) => {
 
       if (res.ok && payload?.success) {
         setStatus("✅ Enquiry sent successfully!");
-        setFormData({ name: "", number: "", email: "", course: "", message: "" });
+        setFormData({
+          name: "",
+          whatsappNumber: "",
+          email: "",
+          course: "",
+          sourceForm: "enquiry",
+          message: "",
+          consentGiven: false,
+        });
       } else {
         setStatus(`❌ ${payload?.message || `Server returned ${res.status}`}`);
       }
@@ -320,12 +336,12 @@ const _handleEnquirySubmit = (e) => {
 {/* ======= HERO + ENQUIRY (Screenshot-accurate) ======= */}
 <div className="max-w-7xl mx-auto px-4 sm:px-6 md:mx-13 pt-6 md:pt-19">
   {/* Headline */}
-  <h1 className="font-poppins text-2xl sm:text-[28px] md:text-[35px] leading-snug sm:leading-tight md:leading-tight font-semibold md:max-w-4xl text-center sm:text-left">
+  <h2 className="font-poppins text-2xl sm:text-[28px] md:text-[35px] leading-snug sm:leading-tight md:leading-tight font-semibold md:max-w-4xl text-center sm:text-left">
     <span className="font-poppins text-[#e94e2b]">Retail Management Course</span>{" "}
     <span className="text-gray-900">For Tomorrow’s</span>
     <br />
     <span className="text-gray-900">Brand Leaders</span>
-  </h1>
+  </h2>
 
   <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-[1.55fr_1fr] gap-6 sm:gap-10">
     {/* LEFT: Copy + bullets */}
@@ -391,17 +407,18 @@ const _handleEnquirySubmit = (e) => {
     <input
       type="text"
       name="name"
-      placeholder="Your Name"
+      placeholder="Full Name"
       value={formData.name}
       onChange={handleInput}
       className="w-full px-4 py-3 bg-white text-black text-[13px] sm:text-[13px] outline-none"
       required
     />
     <input
-      type="text"
-      name="number"
-      placeholder="Phone Number"
-      value={formData.number}
+      type="tel"
+      name="whatsappNumber"
+      placeholder="WhatsApp Number (919876543210)"
+      inputMode="numeric"
+      value={formData.whatsappNumber}
       onChange={handleInput}
       className="w-full px-4 py-3 bg-white text-black text-[13px] sm:text-[13px] outline-none"
       required
@@ -409,11 +426,10 @@ const _handleEnquirySubmit = (e) => {
     <input
       type="email"
       name="email"
-      placeholder="Your Email"
+      placeholder="Your Email Address"
       value={formData.email}
       onChange={handleInput}
       className="w-full px-4 py-3 bg-white text-black text-[13px] sm:text-[13px] outline-none"
-      required
     />
     <select
       name="course"
@@ -432,6 +448,18 @@ const _handleEnquirySubmit = (e) => {
       <option value="Beauty">Beauty</option>
     </select>
 
+    <select
+      name="sourceForm"
+      value={formData.sourceForm}
+      onChange={handleInput}
+      className="w-full px-4 py-3 bg-white text-black text-[13px] sm:text-[13px] outline-none"
+      required
+    >
+      <option value="enquiry">Admission enquiry</option>
+      <option value="brochure-request">Brochure request</option>
+      <option value="callback-request">Callback request</option>
+    </select>
+
     <textarea
       name="message"
       placeholder="Message"
@@ -440,6 +468,20 @@ const _handleEnquirySubmit = (e) => {
       onChange={handleInput}
       className="w-full px-4 py-3 bg-white text-black text-[13px] sm:text-[13px] outline-none"
     ></textarea>
+
+    <label className="flex items-start gap-3 bg-white text-black rounded px-4 py-3">
+      <input
+        type="checkbox"
+        name="consentGiven"
+        checked={formData.consentGiven}
+        onChange={handleInput}
+        className="mt-1 h-4 w-4"
+        required
+      />
+      <span className="text-[13px] leading-6">
+        I agree to receive WhatsApp messages from NIF Fashion for admission updates, reminders, support, and related communication.
+      </span>
+    </label>
 
     <button
       type="button"

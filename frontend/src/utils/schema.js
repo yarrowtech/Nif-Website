@@ -21,6 +21,7 @@ export const SAME_AS_LINKS = [
 export const homepageOrganizationSchema = {
   "@context": "https://schema.org",
   "@type": ["EducationalOrganization", "CollegeOrUniversity"],
+  "@id": `${SITE_URL}/#institute`,
   name: SITE_NAME,
   url: `${SITE_URL}/`,
   logo: SITE_LOGO,
@@ -91,8 +92,9 @@ export function createCourseSchema({ name, description }) {
     description,
     provider: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#institute`,
       name: SITE_NAME,
-      sameAs: `${SITE_URL}/`,
+      url: `${SITE_URL}/`,
     },
   };
 }

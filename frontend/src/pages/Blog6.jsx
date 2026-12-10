@@ -16,7 +16,7 @@ export default function Blog6() {
     name="keywords"
     content="fashion design course in Kolkata, best fashion design institute in Kolkata, fashion design course fees and duration, career in fashion design after 12"
   />
-  <link rel="canonical" href="https://nifglobalkolkatalindsay.com/blog/fashion-design-courses-kolkata-2025" />
+  <link rel="canonical" href="https://nifglobalkolkatalindsay.com/fashioninstitute" />
 </Helmet>
 
     <div className="min-h-screen bg-white text-gray-900 font-sans">

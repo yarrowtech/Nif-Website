@@ -7,6 +7,7 @@ import react from '@vitejs/plugin-react'
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
+  build: { manifest: true },
   plugins: [
     react(),
     tailwindcss(),
@@ -18,5 +19,8 @@ export default defineConfig({
   },
   server:{
     host: true,
+    proxy: {
+      "/api": "http://localhost:5000",
+    },
   }
 })

@@ -39,7 +39,7 @@ export default function Blog4() {
     name="keywords"
     content="retail management course in Kolkata, career in retail management, fashion retail jobs in India, retail management course details"
   />
-  <link rel="canonical" href="https://nifglobalkolkatalindsay.com/blog/retail-management-career-guide" />
+  <link rel="canonical" href="https://nifglobalkolkatalindsay.com/TerraFutura" />
 </Helmet>
 
     <div className="min-h-screen bg-gray-50 text-gray-800 font-sans">

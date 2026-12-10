@@ -147,9 +147,9 @@ const breadcrumbSchema = createBreadcrumbSchema([
   {/* Content container */}
 <div className="max-w-7xl mx-auto mt-6 sm:mt-8 px-3 sm:px-6 py-6 sm:py-10">
   {/* Heading + blue subhead */}
-  <h1 className="text-xl sm:text-[28px] md:text-[35px] font-semibold text-[#e94e2b] text-center sm:text-left leading-snug">
+  <h2 className="text-xl sm:text-[28px] md:text-[35px] font-semibold text-[#e94e2b] text-center sm:text-left leading-snug">
     About NIF Lindsay Campus - Professional Design Institute in Kolkata
-  </h1>
+  </h2>
   <p className="text-[14.5px] sm:text-[17px] mt-3 sm:mt-4 text-sky-500 font-bold text-center sm:text-left leading-relaxed">
       Welcome to NIF Kolkata Lindsay Campus — a professional design institute in Kolkata, 
   affiliated with the New York Institute of Fashion, where ambition meets expertise.

@@ -63,7 +63,6 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade , FreeMode } from "swiper/modules";
 import JsonLd from "../components/JsonLd";
 import {
-  homepageEventSchema,
   homepageOrganizationSchema,
   localSeoSchema,
 } from "../utils/schema";
@@ -336,7 +335,7 @@ export default function HomePage() {
 
         <JsonLd id="org-home" data={homepageOrganizationSchema} />
         <JsonLd id="local-home" data={localSeoSchema} />
-        <JsonLd id="event-home" data={homepageEventSchema} />
+
 
     <div className="font-sans text-gray-800">
     {/* Hero Section */}
@@ -378,10 +377,15 @@ export default function HomePage() {
 </section>
 
 
+   <section className="max-w-6xl mx-auto px-6 py-8" aria-labelledby="kolkata-courses">
+     <h2 id="kolkata-courses" className="text-2xl font-semibold mb-4">Design courses at NIF Global Kolkata Lindsay Street</h2>
+     <p className="text-gray-800 leading-relaxed">Explore our <a className="underline" href="/fashion-design-course-kolkata">fashion designing course in Kolkata</a>, <a className="underline" href="/interior-design-course-kolkata">interior design course in Kolkata</a> and <a className="underline" href="/retail-management-course-kolkata">retail management course in Kolkata</a>. Learn about each programme and contact our Lindsay Street campus for current fees, eligibility, course duration and admission details.</p>
+     <p className="mt-3"><a className="underline" href="/faq">Read course and admission FAQs</a> or <a className="underline" href="/contact">speak with the Kolkata admissions team</a>.</p>
+   </section>
    {/* About Section */}
 <section className="py-5 px-4 text-left mx-5">
   <h1 className="font-poppins text-2xl md:text-4xl font-bold text-gray-900 mb-4">
-    Best Fashion and Interior{" "}
+    Fashion and Interior{" "}
     <span className="text-red-600">Design Institute in Kolkata</span>
   </h1>
 
@@ -402,9 +406,9 @@ export default function HomePage() {
 </p> 
 
 <p className="font-poppins text-gray-800 text-sm md:text-lg leading-relaxed mt-3">
-  If you're searching for a fashion design institute near me that offers global exposure, 
-  practical learning, and strong career opportunities, NIF Global Lindsay is the perfect place 
-  to turn your creative passion into a profession.
+  At our Lindsay Street campus in central Kolkata, students can explore 
+  practical learning and design career opportunities. NIF Global Lindsay helps students 
+  turn their creative interests into professional skills.
 </p>
 
 </section>

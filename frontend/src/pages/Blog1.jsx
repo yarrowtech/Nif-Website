@@ -17,8 +17,6 @@ export default function Blog1() {
           <div className="absolute inset-0 " />
           <div className="absolute inset-0 flex items-end md:items-center">
             <div className="mx-auto w-full max-w-[1200px] px-4 md:px-8">
-              
-             
             </div>
           </div>
         </div>
@@ -26,9 +24,9 @@ export default function Blog1() {
 
       {/* ========== TITLE + BYLINE ========== */}
       <section className="max-w-[1200px] mx-auto px-4 md:px-8">
-        <h2 className="text-[28px] md:text-[55px] font-extrabold text-center tracking-tight mt-10">
+        <h1 className="text-[28px] md:text-[55px] font-extrabold text-center tracking-tight mt-10">
           Eco-Friendly Interior Design: Creating Sustainable Spaces
-        </h2>
+        </h1>
         <p className="text-center text-gray-600 mt-3">
           By <span className="font-semibold">NIF Global Lindsay Street</span>
         </p>

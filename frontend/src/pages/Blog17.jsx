@@ -128,9 +128,7 @@ export default function Blog17() {
           </p>
 
           <h3 className="text-2xl font-semibold mt-8 text-gray-900">
-            2.
-           
-              Product Developer
+            2.Product Developer
             
           </h3>
           <p className="mt-2">

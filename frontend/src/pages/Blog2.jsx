@@ -25,9 +25,9 @@ export default function Blog2() {
 
       {/* ============ TITLE + BYLINE ============ */}
       <section className="max-w-[1200px] mx-auto px-4 md:px-8">
-        <h2 className="text-[28px] md:text-[50px] font-bold mx-10 text-center tracking-tight mt-10">
+        <h1 className="text-[28px] md:text-[50px] font-bold mx-10 text-center tracking-tight mt-10">
           Plus-Size Fashion Trends: Embracing <span>Diversity in Fashion</span>
-        </h2>
+        </h1>
         <p className="text-center text-gray-600 mt-3">
           By <span className="font-semibold">NIF Global Lindsay Street</span>
         </p>

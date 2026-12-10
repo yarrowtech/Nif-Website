@@ -1,6 +1,6 @@
 // FloatingActions.jsx
 import React, { useEffect, useState } from "react";
-import {  FaChevronUp } from "react-icons/fa";
+import { FaChevronUp } from "react-icons/fa";
 import { useNavigate, useInRouterContext } from "react-router-dom";
 import whatsapp from "../assets/icons/whatsapp.png"; // <-- your image path"";
 

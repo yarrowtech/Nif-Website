@@ -17,7 +17,7 @@ export default function Blog10() {
     name="keywords"
     content="fashion design trends 2025, interior design trends 2025, latest fashion trends for students"
   />
-  <link rel="canonical" href="https://nifglobalkolkatalindsay.com/blog/design-trends-2025" />
+  <link rel="canonical" href="https://nifglobalkolkatalindsay.com/fashiondesigners" />
 </Helmet>
 
     <div className="bg-white text-gray-800 font-sans leading-relaxed">
