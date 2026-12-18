@@ -1,3 +1,4 @@
+import AdmissionsOverview from './AdmissionsOverview';
 import CourseAnswers from "./CourseAnswers";
 import { Outlet } from "react-router-dom";
 import Navbar from "./Navbar";
@@ -15,6 +16,7 @@ export default function Layout() {
 
       <main className="flex-1">
         <Outlet />
+        <AdmissionsOverview />
         <CourseAnswers />
       </main>
 

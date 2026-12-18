@@ -1,4 +1,6 @@
+import { admissionsQuestions } from './admissionsTopics';
 export const faqItems = [
+  ...admissionsQuestions,
   {
     q: "What is NIF Global Kolkata Lindsay Street?",
     a: "NIF Global Kolkata Lindsay Street is a design institute offering professional courses in Fashion Design, Interior Design, and Retail Management with industry-focused training.",

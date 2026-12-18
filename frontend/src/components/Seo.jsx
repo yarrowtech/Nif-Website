@@ -6,10 +6,11 @@ export default function Seo() {
   const { pathname } = useLocation();
   const path = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
   const page = pages.find(item => item.path.toLowerCase() === path.toLowerCase());
-  if (!page) return <Helmet><meta name="robots" content="noindex,follow" /></Helmet>;
+  if (!page) return <Helmet priority={10}><meta name="robots" content="noindex,follow" /></Helmet>;
   return <Helmet>
     <title>{page.title}</title>
     <meta name="description" content={page.description} />
+    {page.keywords && <meta name="keywords" content={page.keywords} />}
     <meta name="robots" content={page.noindex ? "noindex,follow" : "index,follow"} />
     <link rel="canonical" href={`https://nifglobalkolkatalindsay.com${page.path}`} />
     <meta property="og:type" content="website" />

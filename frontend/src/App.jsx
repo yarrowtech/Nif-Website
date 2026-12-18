@@ -1,3 +1,4 @@
+import Admissions2027 from './pages/Admissions2027';
 import Seo from "./components/Seo";
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
@@ -31,6 +32,9 @@ import Blog15 from "./pages/Blog15.jsx";
 import Blog16 from "./pages/Blog16.jsx";
 import Blog17 from "./pages/Blog17.jsx";
 import Blog18 from "./pages/Blog18.jsx";
+import Blog19 from "./pages/Blog19.jsx";
+import Blog20 from "./pages/Blog20.jsx";
+import Blog21 from "./pages/Blog21.jsx";
 import OurMentors from "./pages/OurMentors.jsx";
 import Gallery from "./pages/Gallery.jsx";
 import OurFaculties from "./pages/OurFaculties.jsx";
@@ -60,6 +64,9 @@ export default function App() {
     <Route path="/students/success-stories" element={<SuccessStories />} />
 
     {/* Blog pages */}
+    <Route path="/fashion-design-vs-interior-design-after-12th" element={<Blog19 />} />
+    <Route path="/how-to-build-your-first-fashion-design-portfolio" element={<Blog20 />} />
+    <Route path="/from-sketch-to-runway-nif-student-collection" element={<Blog21 />} />
     <Route path="/InteriorDesign" element={<Blog1 />} />
     <Route path="/fashiondesign" element={<Blog2 />} />
     <Route path="/interiordesignprocess" element={<Blog3 />} />
@@ -100,6 +107,7 @@ export default function App() {
     <Route path="/gallery" element={<Gallery />} />
     <Route path="/ourfaculties" element={<OurFaculties />} />
     <Route path="/faq" element={<FAQ />} />
+    <Route path="/design-admissions-2027-kolkata" element={<Admissions2027 />} />
     <Route path="/privacypolicy" element={<PrivacyPolicy />} />
     <Route path="/terms-and-condition" element={<Terms />} />
 

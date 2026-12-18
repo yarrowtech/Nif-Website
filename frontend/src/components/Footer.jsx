@@ -56,9 +56,9 @@ export default function Footer() {
         <div>
           <h4 className="text-2xl sm:text-[28px] font-semibold text-[#e94e2b] mb-4 sm:mb-6">Courses</h4>
           <ul className="space-y-3 sm:space-y-5 text-gray-200 text-sm sm:text-base">
-            <li><Link to="/fashion-design" onClick={scrollToTop}>Fashion Design</Link></li>
-            <li><Link to="/interior-design" onClick={scrollToTop}>Interior Design</Link></li>
-            <li><Link to="/retail-management" onClick={scrollToTop}>Management</Link></li>
+            <li><Link to="/fashion-design-course-kolkata" onClick={scrollToTop}>Fashion Design</Link></li>
+            <li><Link to="/interior-design-course-kolkata" onClick={scrollToTop}>Interior Design</Link></li>
+            <li><Link to="/retail-management-course-kolkata" onClick={scrollToTop}>Management</Link></li>
           </ul>
         </div>
 
@@ -66,8 +66,8 @@ export default function Footer() {
         <div>
           <h4 className="text-2xl sm:text-[28px] font-semibold text-[#e94e2b] mb-4 sm:mb-6">Services</h4>
           <ul className="space-y-3 sm:space-y-5 text-gray-200 text-sm sm:text-base">
-            <li><Link to="/placement" onClick={scrollToTop}>Placement</Link></li>
-            <li><Link to="/about" onClick={scrollToTop}>About Us</Link></li>
+            <li><Link to="/placement-support-kolkata" onClick={scrollToTop}>Placement</Link></li>
+            <li><Link to="/about-nif-kolkata-lindsay-campus" onClick={scrollToTop}>About Us</Link></li>
             <li><Link to="/contact" onClick={scrollToTop}>Contact Us</Link></li>
           </ul>
         </div>
@@ -76,6 +76,7 @@ export default function Footer() {
         <div>
           <h4 className="text-2xl sm:text-[28px] font-semibold text-[#e94e2b] mb-4 sm:mb-6">Quick Links</h4>
           <ul className="space-y-3 sm:space-y-5 text-gray-200 text-sm sm:text-base">
+            <li><Link to="/design-admissions-2027-kolkata" onClick={scrollToTop}>Admissions 2027 Enquiries</Link></li>
             <li><Link to="/blog" onClick={scrollToTop}>Blog</Link></li>
             <li><Link to="/privacypolicy" onClick={scrollToTop}>Privacy Policy</Link></li>
             <li><Link to="/terms-and-condition" onClick={scrollToTop}>Terms & Conditions</Link></li>

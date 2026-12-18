@@ -65,7 +65,7 @@ const [showMore, setShowMore] = useState(false);
 const faqs = [
   {
     q: "1. What interior design courses does NIF Global Kolkata Lindsay offer?",
-    a: "Enrol for 2-Year, 3-Year or 4-Year M. Voc in Interior Design. We also have other programs like 3-Year Specialization Certificate in Interior Design and 4-year Super Specialization Certificate in Interior Design, 1-Year Foundation Certificate in Interior Design, 2-Year Advanced Certificate in Interior Design and 2-Year Post Graduation Certificate in Interior Design with Specialization."
+    a: "Enquire about the 2-Year M.Voc, 3-Year B.Voc and 4-Year B.Des in Interior Design. We also have other programs like 3-Year Specialization Certificate in Interior Design and 4-year Super Specialization Certificate in Interior Design, 1-Year Foundation Certificate in Interior Design, 2-Year Advanced Certificate in Interior Design and 2-Year Post Graduation Certificate in Interior Design with Specialization."
   },
   {
     q: "2. What qualifications do the faculty members at NIF Global Lindsay hold?",

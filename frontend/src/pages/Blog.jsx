@@ -17,6 +17,7 @@ import blog15 from "../assets/Blog/blog15-first.jpeg";
 import blog16 from "../assets/Blog/blog16.png";
 import blog17 from "../assets/Blog/blog17-first.png";
 import blog18 from "../assets/Blog/blog18-first.png";
+import { newBlogs } from "../data/newBlogs";
 
 import blogBanner from "../assets/New Folder/about-bg.jpg";
 
@@ -26,6 +27,11 @@ import { createBreadcrumbSchema, SITE_URL } from "../utils/schema";
 
 export default function Blog() {
   const posts = [
+    ...[...newBlogs].reverse().map((post) => ({
+      id: post.id, day: post.day, mon: post.mon, img: post.image,
+      metaLeft: "Blog", category: post.category, title: post.title,
+      excerpt: post.description, href: post.path,
+    })),
     {
       id: 18,
       day: "16",
@@ -312,7 +318,9 @@ return (
           <img
             src={p.img}
             alt={p.title}
-            className="h-[180px] w-full object-cover transition-transform duration-500 group-hover:rotate-2 group-hover:scale-105"
+            className={p.id >= 19
+              ? "aspect-[1.94/1] w-full object-contain"
+              : "h-[180px] w-full object-cover transition-transform duration-500 group-hover:rotate-2 group-hover:scale-105"}
           />
         </div>
 

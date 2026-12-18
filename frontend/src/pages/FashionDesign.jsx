@@ -44,7 +44,7 @@ export default function FashionDesign() {
   const faqs = [
     {
       q: "1. What fashion design courses does NIF Global Kolkata Lindsay offer?",
-      a: "YYou can choose from 2-Year Master of Vocation (M.Voc), 3-Year Bachelor of Vocation (B. Voc.) and 4-Year Bachelor of Design (BDes) in Fashion Design, depending on your preference and career goals."
+      a: "You can choose from 2-Year Master of Vocation (M.Voc), 3-Year Bachelor of Vocation (B. Voc.) and 4-Year Bachelor of Design (BDes) in Fashion Design, depending on your preference and career goals."
     },
     {
       q: "2. How does NIF Global Kolkata Lindsay assist with placements after completing the course?",
@@ -225,7 +225,7 @@ const scrollToTop = () => {
         <li className="flex items-start gap-4">
          <FaGraduationCap className="text-[#09368a] text-2xl mt-[2px] shrink-0" />
           <span >
-            <span className="font-semibold">4-Year B.Voc in Fashion Design</span> <br /> 
+            <span className="font-semibold">4-Year B.Des in Fashion Design</span> <br /> 
             <div className="mt-1 text-sm md:text-[16px]">
             Develop a robust foundation in fashion design with comprehensive training across 
             all key areas of the industry, preparing you for leadership roles in fashion.
